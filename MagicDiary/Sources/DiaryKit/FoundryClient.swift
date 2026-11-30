@@ -37,11 +37,16 @@ public final class FoundryClient: Sendable {
         self.session = session
     }
 
+    private struct ThinkingConfig: Encodable {
+        let type = "disabled"
+    }
+
     private struct RequestBody: Encodable {
         let model: String
         let max_tokens: Int
         let system: String?
         let messages: [DiaryMessage]
+        let thinking = ThinkingConfig()
     }
 
     private struct ResponseBody: Decodable {
@@ -56,6 +61,7 @@ public final class FoundryClient: Sendable {
     public func reply(to messages: [DiaryMessage], system: String? = nil, maxTokens: Int = 400) async throws -> String {
         var request = URLRequest(url: config.baseURL.appendingPathComponent("v1/messages"))
         request.httpMethod = "POST"
+        request.timeoutInterval = 25
         request.setValue(config.apiKey, forHTTPHeaderField: "x-api-key")
         request.setValue(config.anthropicVersion, forHTTPHeaderField: "anthropic-version")
         request.setValue("application/json", forHTTPHeaderField: "content-type")

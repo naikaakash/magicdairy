@@ -4,7 +4,11 @@ import PackageDescription
 let package = Package(
     name: "MagicDiary",
     platforms: [
-        .macOS(.v13)
+        .macOS(.v14),
+        .iOS(.v17)
+    ],
+    products: [
+        .library(name: "DiaryKit", targets: ["DiaryKit"])
     ],
     targets: [
         .target(

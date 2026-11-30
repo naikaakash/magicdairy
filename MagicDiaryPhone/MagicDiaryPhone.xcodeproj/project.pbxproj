@@ -1,0 +1,287 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17EB37A6A3914726A88FC8BB /* MagicDiaryPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BF44E48B184C4D96E9C462 /* MagicDiaryPhoneApp.swift */; };
+		FE6B35A8BDDB422AB236B142 /* PhoneDiaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92A9D276A7B4A4BA1B5FE26 /* PhoneDiaryView.swift */; };
+		51F6F11CC0AF44728FA857B4 /* HandwritingCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3D5E2AA0A54C6DBBFB2F47 /* HandwritingCanvas.swift */; };
+		C3BD218FBC934ACD8ECD1890 /* HandwritingOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2531710D2F6F4A3BBE3B8AF3 /* HandwritingOCR.swift */; };
+		02BD3274BDE44895AEECE032 /* ParchmentBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 959086185A854CC0B9BE5EA6 /* ParchmentBackground.swift */; };
+		2F41DDCA57B64E7F80C5B325 /* GeneratedSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8458E76542A943B3AA183407 /* GeneratedSecrets.swift */; };
+		70AA8BC36D80401C82B548A1 /* DiaryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9381027450C74F9896DB393F /* DiaryKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F9BF44E48B184C4D96E9C462 /* MagicDiaryPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicDiaryPhoneApp.swift; sourceTree = "<group>"; };
+		E92A9D276A7B4A4BA1B5FE26 /* PhoneDiaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDiaryView.swift; sourceTree = "<group>"; };
+		AB3D5E2AA0A54C6DBBFB2F47 /* HandwritingCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingCanvas.swift; sourceTree = "<group>"; };
+		2531710D2F6F4A3BBE3B8AF3 /* HandwritingOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingOCR.swift; sourceTree = "<group>"; };
+		959086185A854CC0B9BE5EA6 /* ParchmentBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParchmentBackground.swift; sourceTree = "<group>"; };
+		8458E76542A943B3AA183407 /* GeneratedSecrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedSecrets.swift; sourceTree = "<group>"; };
+		F10EB070BA3F42A4AE3C99F9 /* MagicDiaryPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MagicDiaryPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		152315D49C934D5EA0A29E10 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70AA8BC36D80401C82B548A1 /* DiaryKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9B060DF3E6ED4E248DE35F1A = {
+			isa = PBXGroup;
+			children = (
+				3D30F635CEC544CE9A3588EC /* MagicDiaryPhone */,
+				E0CF476A23BE4C978E995F38 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3D30F635CEC544CE9A3588EC /* MagicDiaryPhone */ = {
+			isa = PBXGroup;
+			children = (
+				F9BF44E48B184C4D96E9C462 /* MagicDiaryPhoneApp.swift */,
+				E92A9D276A7B4A4BA1B5FE26 /* PhoneDiaryView.swift */,
+				AB3D5E2AA0A54C6DBBFB2F47 /* HandwritingCanvas.swift */,
+				2531710D2F6F4A3BBE3B8AF3 /* HandwritingOCR.swift */,
+				959086185A854CC0B9BE5EA6 /* ParchmentBackground.swift */,
+				8458E76542A943B3AA183407 /* GeneratedSecrets.swift */,
+			);
+			path = Sources/AppModule;
+			sourceTree = "<group>";
+		};
+		E0CF476A23BE4C978E995F38 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F10EB070BA3F42A4AE3C99F9 /* MagicDiaryPhone.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FE6BC73013E84C3FBBA9C8A4 /* MagicDiaryPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEC644409C87431B96609211 /* Build configuration list for PBXNativeTarget "MagicDiaryPhone" */;
+			buildPhases = (
+				733E86658773484DB2ABB20C /* Sources */,
+				152315D49C934D5EA0A29E10 /* Frameworks */,
+				6D43C0F1C3BE44A986DEEDD5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MagicDiaryPhone;
+			packageProductDependencies = (
+				9381027450C74F9896DB393F /* DiaryKit */,
+			);
+			productName = MagicDiaryPhone;
+			productReference = F10EB070BA3F42A4AE3C99F9 /* MagicDiaryPhone.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B4613E6FF0124F6BA4DD00B1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+			};
+			buildConfigurationList = 9849A6ABB6EB40DDBFBA5EBE /* Build configuration list for PBXProject "MagicDiaryPhone" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9B060DF3E6ED4E248DE35F1A;
+			packageReferences = (
+				7764B6EBF7A7400B986A2F6E /* XCLocalSwiftPackageReference "../MagicDiary" */,
+			);
+			productRefGroup = E0CF476A23BE4C978E995F38 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE6BC73013E84C3FBBA9C8A4 /* MagicDiaryPhone */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6D43C0F1C3BE44A986DEEDD5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		733E86658773484DB2ABB20C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17EB37A6A3914726A88FC8BB /* MagicDiaryPhoneApp.swift in Sources */,
+				FE6B35A8BDDB422AB236B142 /* PhoneDiaryView.swift in Sources */,
+				51F6F11CC0AF44728FA857B4 /* HandwritingCanvas.swift in Sources */,
+				C3BD218FBC934ACD8ECD1890 /* HandwritingOCR.swift in Sources */,
+				02BD3274BDE44895AEECE032 /* ParchmentBackground.swift in Sources */,
+				2F41DDCA57B64E7F80C5B325 /* GeneratedSecrets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C2B853AB4CD14237908F4D69 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4PP2W2PQM8;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		12D2988671184695B5740DB6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4PP2W2PQM8;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_OPTIMIZATION_LEVEL = s;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		511EA278626D4814B2D1C120 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4PP2W2PQM8;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_CFBundleDisplayName = "Magic Diary";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jogneshpatel.magicdiaryphone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C6DEB0E1F9324C089E2828C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 4PP2W2PQM8;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_CFBundleDisplayName = "Magic Diary";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jogneshpatel.magicdiaryphone;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9849A6ABB6EB40DDBFBA5EBE /* Build configuration list for PBXProject "MagicDiaryPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2B853AB4CD14237908F4D69 /* Debug */,
+				12D2988671184695B5740DB6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AEC644409C87431B96609211 /* Build configuration list for PBXNativeTarget "MagicDiaryPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				511EA278626D4814B2D1C120 /* Debug */,
+				C6DEB0E1F9324C089E2828C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7764B6EBF7A7400B986A2F6E /* XCLocalSwiftPackageReference "../MagicDiary" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../MagicDiary";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9381027450C74F9896DB393F /* DiaryKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DiaryKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B4613E6FF0124F6BA4DD00B1 /* Project object */;
+}

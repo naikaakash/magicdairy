@@ -1,8 +1,21 @@
 import SwiftUI
 import DiaryKit
+import AppKit
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate(ignoringOtherApps: true)
+        for window in NSApp.windows {
+            window.makeKeyAndOrderFront(nil)
+        }
+    }
+}
 
 @main
 struct MagicDiaryMacApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -12,7 +25,7 @@ struct MagicDiaryMacApp: App {
 }
 
 struct RootView: View {
-    @State private var viewModel: DiaryViewModel?
+    @State private var viewModel: MagicPageViewModel?
     @State private var setupError: String?
 
     var body: some View {
@@ -38,7 +51,7 @@ struct RootView: View {
         .task {
             do {
                 let config = try FoundryConfig.fromEnvironment()
-                viewModel = DiaryViewModel(config: config)
+                viewModel = MagicPageViewModel(config: config)
             } catch {
                 setupError = "\(error)"
             }
