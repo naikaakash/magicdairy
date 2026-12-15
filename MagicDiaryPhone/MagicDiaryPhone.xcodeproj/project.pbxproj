@@ -12,7 +12,6 @@
 		51F6F11CC0AF44728FA857B4 /* HandwritingCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3D5E2AA0A54C6DBBFB2F47 /* HandwritingCanvas.swift */; };
 		C3BD218FBC934ACD8ECD1890 /* HandwritingOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2531710D2F6F4A3BBE3B8AF3 /* HandwritingOCR.swift */; };
 		02BD3274BDE44895AEECE032 /* ParchmentBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 959086185A854CC0B9BE5EA6 /* ParchmentBackground.swift */; };
-		2F41DDCA57B64E7F80C5B325 /* GeneratedSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8458E76542A943B3AA183407 /* GeneratedSecrets.swift */; };
 		70AA8BC36D80401C82B548A1 /* DiaryKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9381027450C74F9896DB393F /* DiaryKit */; };
 /* End PBXBuildFile section */
 
@@ -22,7 +21,6 @@
 		AB3D5E2AA0A54C6DBBFB2F47 /* HandwritingCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingCanvas.swift; sourceTree = "<group>"; };
 		2531710D2F6F4A3BBE3B8AF3 /* HandwritingOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandwritingOCR.swift; sourceTree = "<group>"; };
 		959086185A854CC0B9BE5EA6 /* ParchmentBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParchmentBackground.swift; sourceTree = "<group>"; };
-		8458E76542A943B3AA183407 /* GeneratedSecrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedSecrets.swift; sourceTree = "<group>"; };
 		F10EB070BA3F42A4AE3C99F9 /* MagicDiaryPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MagicDiaryPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -54,7 +52,6 @@
 				AB3D5E2AA0A54C6DBBFB2F47 /* HandwritingCanvas.swift */,
 				2531710D2F6F4A3BBE3B8AF3 /* HandwritingOCR.swift */,
 				959086185A854CC0B9BE5EA6 /* ParchmentBackground.swift */,
-				8458E76542A943B3AA183407 /* GeneratedSecrets.swift */,
 			);
 			path = Sources/AppModule;
 			sourceTree = "<group>";
@@ -141,7 +138,6 @@
 				51F6F11CC0AF44728FA857B4 /* HandwritingCanvas.swift in Sources */,
 				C3BD218FBC934ACD8ECD1890 /* HandwritingOCR.swift in Sources */,
 				02BD3274BDE44895AEECE032 /* ParchmentBackground.swift in Sources */,
-				2F41DDCA57B64E7F80C5B325 /* GeneratedSecrets.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -6,7 +6,7 @@ struct MagicDiaryPhoneApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .preferredColorScheme(.light)
+                .preferredColorScheme(.dark)
         }
     }
 }
@@ -21,7 +21,7 @@ struct RootView: View {
                 PhoneDiaryView(viewModel: viewModel)
             } else if let setupError {
                 VStack(spacing: 12) {
-                    Text("Couldn't connect to the diary's magic.")
+                    Text("Couldn't open the diary.")
                         .font(.headline)
                     Text(setupError)
                         .font(.caption)
@@ -34,16 +34,13 @@ struct RootView: View {
             }
         }
         .task {
-            guard let baseURL = URL(string: GeneratedSecrets.foundryBaseURL) else {
-                setupError = "Invalid Foundry base URL."
-                return
+            do {
+                let store = try DiaryStore()
+                let config = try? FoundryConfig.fromEnvironment()
+                viewModel = MagicPageViewModel(store: store, config: config)
+            } catch {
+                setupError = "\(error)"
             }
-            let config = FoundryConfig(
-                baseURL: baseURL,
-                apiKey: GeneratedSecrets.foundryAPIKey,
-                model: GeneratedSecrets.foundryModel
-            )
-            viewModel = MagicPageViewModel(config: config)
         }
     }
 }

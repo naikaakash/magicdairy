@@ -34,7 +34,7 @@ struct RootView: View {
                 DiaryView(viewModel: viewModel)
             } else if let setupError {
                 VStack(spacing: 12) {
-                    Text("Couldn't connect to the diary's magic.")
+                    Text("Couldn't open the diary.")
                         .font(.headline)
                     Text(setupError)
                         .font(.caption)
@@ -50,8 +50,9 @@ struct RootView: View {
         }
         .task {
             do {
-                let config = try FoundryConfig.fromEnvironment()
-                viewModel = MagicPageViewModel(config: config)
+                let store = try DiaryStore()
+                let config = try? FoundryConfig.fromEnvironment()
+                viewModel = MagicPageViewModel(store: store, config: config)
             } catch {
                 setupError = "\(error)"
             }

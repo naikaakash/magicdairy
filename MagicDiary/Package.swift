@@ -21,6 +21,7 @@ let package = Package(
         .executableTarget(
             name: "MagicDiaryCLI",
             dependencies: ["DiaryKit"]
-        )
+        ),
+        .testTarget(name: "DiaryKitTests", dependencies: ["DiaryKit"])
     ]
 )
