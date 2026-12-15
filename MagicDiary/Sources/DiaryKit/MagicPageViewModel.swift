@@ -1,119 +1,127 @@
 import Foundation
-
-/// A single visible exchange moving through the page's life cycle, like ink
-/// sinking into parchment and a reply being written by an invisible hand.
-public enum PagePhase: Equatable {
-    case writing
-    case vanishingEntry(String)
-    case awaitingReply
-    case revealingReply(String)
-    case lingering(String)
-    case vanishingReply(String)
-}
+import Combine
 
 @MainActor
 public final class MagicPageViewModel: ObservableObject {
-    @Published public var draftText: String = ""
-    @Published public private(set) var phase: PagePhase = .writing
+    @Published public private(set) var entries: [DiaryEntry]
+    @Published public var draftTitle = ""
+    @Published public var draftText = ""
+    @Published public var selectedMood: DiaryMood = .curious
+    @Published public var selectedPrompt: String?
+    @Published public var pageReply: String?
+    @Published public var isThinking = false
+    @Published public var savedMessage: String?
     @Published public var errorMessage: String?
 
-    private let client: FoundryClient
-    private var history: [DiaryMessage] = []
-    private var pauseTask: Task<Void, Never>?
+    private let store: DiaryStore
+    private let client: FoundryClient?
+    private var editingEntryID: UUID?
+    private var editingEntryDate: Date?
 
-    public let pauseBeforeReplying: Double = 1.1
-    public let entryVanishSeconds: Double = 0.9
-    public let replyVanishSeconds: Double = 1.1
-    private let replyLingerBase: Double = 2.6
-    private let replyLingerPerCharacter: Double = 0.05
-    private let replyLingerMax: Double = 6.5
-
-    public init(config: FoundryConfig) {
-        self.client = FoundryClient(config: config)
+    public init(store: DiaryStore, config: FoundryConfig? = nil) {
+        self.store = store
+        self.entries = store.entries
+        self.client = config.map { FoundryClient(config: $0) }
+        self.selectedPrompt = DiaryPrompts.today
     }
 
-    /// Call this on every keystroke/edit to the draft text.
-    public func draftDidChange() {
-        guard phase == .writing else { return }
-        pauseTask?.cancel()
+    @discardableResult
+    public func saveDraft(handwriting: Data? = nil) -> Bool {
+        let text = draftText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ink = handwriting ?? entries.first(where: { $0.id == editingEntryID })?.handwriting
+        guard !text.isEmpty || ink?.isEmpty == false else {
+            errorMessage = "Write a little something before saving your page."
+            return false
+        }
 
-        pauseTask = Task { [weak self] in
-            guard let self else { return }
-            try? await Task.sleep(for: .seconds(self.pauseBeforeReplying))
-            guard !Task.isCancelled else { return }
-            await self.beginExchange(rawEntry: self.draftText)
+        let entry = DiaryEntry(
+            id: editingEntryID ?? UUID(),
+            date: editingEntryDate ?? .now,
+            title: draftTitle.trimmingCharacters(in: .whitespacesAndNewlines),
+            body: text,
+            mood: selectedMood,
+            prompt: selectedPrompt,
+            reflection: pageReply,
+            handwriting: ink
+        )
+        do {
+            try store.save(entry)
+            entries = store.entries
+            startNewEntry()
+            savedMessage = "Safely tucked into your journal."
+            errorMessage = nil
+            return true
+        } catch {
+            errorMessage = "\(error)"
+            return false
         }
     }
 
-    /// Call this once handwriting has been OCR'd to text (e.g. on iOS, after
-    /// the pen has paused and Vision has recognized the ink). Skips the
-    /// typing-pause detection since the pause already happened on paper.
-    public func submitHandwrittenEntry(_ text: String) async {
-        await beginExchange(rawEntry: text)
+    public func open(_ entry: DiaryEntry) {
+        editingEntryID = entry.id
+        editingEntryDate = entry.date
+        draftTitle = entry.title
+        draftText = entry.body
+        selectedMood = entry.mood
+        selectedPrompt = entry.prompt
+        pageReply = entry.reflection
+        savedMessage = nil
+        errorMessage = nil
     }
 
-    private func beginExchange(rawEntry raw: String) async {
-        guard phase == .writing else { return }
+    public func startNewEntry() {
+        editingEntryID = nil
+        editingEntryDate = nil
+        draftTitle = ""
+        draftText = ""
+        selectedMood = .curious
+        selectedPrompt = DiaryPrompts.today
+        pageReply = nil
+        savedMessage = nil
+        errorMessage = nil
+    }
 
-        let entry = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !entry.isEmpty else { return }
+    public func delete(_ entry: DiaryEntry) {
+        do {
+            try store.delete(id: entry.id)
+            entries = store.entries
+            if editingEntryID == entry.id {
+                startNewEntry()
+            }
+            errorMessage = nil
+        } catch {
+            errorMessage = "\(error)"
+        }
+    }
+
+    public func requestReflection() async {
+        guard !draftText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            errorMessage = "Add a few thoughts to the page first."
+            return
+        }
+        guard let client else {
+            errorMessage = "Page reflections need an AI connection. Your journal still saves privately on this device."
+            return
+        }
+        guard !isThinking else { return }
 
         errorMessage = nil
-        phase = .vanishingEntry(raw)
-        draftText = ""
-        history.append(DiaryMessage(role: "user", content: entry))
-
-        async let replyOutcome: Result<String, Error> = fetchReply()
-
-        try? await Task.sleep(for: .seconds(entryVanishSeconds))
-        if phase == .vanishingEntry(raw) {
-            phase = .awaitingReply
-        }
-
-        switch await replyOutcome {
-        case .failure(let error):
-            errorMessage = "\(error)"
-            history.removeLast()
-            phase = .writing
-        case .success(let reply):
-            history.append(DiaryMessage(role: "assistant", content: reply))
-            await revealReply(reply)
-        }
-    }
-
-    private func fetchReply() async -> Result<String, Error> {
+        isThinking = true
+        pageReply = nil
         do {
-            let text = try await client.reply(to: history, system: DiaryPersona.text, maxTokens: 200)
-            return .success(text)
+            let prompt = """
+            Journal entry title: \(draftTitle.isEmpty ? "Untitled" : draftTitle)
+            Mood: \(selectedMood.title)
+            \(draftText)
+            """
+            pageReply = try await client.reply(
+                to: [DiaryMessage(role: "user", content: prompt)],
+                system: DiaryPersona.text,
+                maxTokens: 220
+            )
         } catch {
-            return .failure(error)
+            errorMessage = "\(error)"
         }
-    }
-
-    private func revealReply(_ reply: String) async {
-        var shown = ""
-        for character in reply {
-            shown.append(character)
-            phase = .revealingReply(shown)
-
-            var delay = UInt64.random(in: 42_000_000...68_000_000)
-            if ",;".contains(character) {
-                delay += 120_000_000
-            } else if ".!?".contains(character) {
-                delay += 220_000_000
-            } else if character == " " {
-                delay += UInt64.random(in: 0...20_000_000)
-            }
-            try? await Task.sleep(nanoseconds: delay)
-        }
-
-        phase = .lingering(reply)
-        let lingerSeconds = min(replyLingerMax, replyLingerBase + Double(reply.count) * replyLingerPerCharacter)
-        try? await Task.sleep(for: .seconds(lingerSeconds))
-
-        guard phase == .lingering(reply) else { return }
-        phase = .vanishingReply(reply)
-        try? await Task.sleep(for: .seconds(replyVanishSeconds))
-        phase = .writing
+        isThinking = false
     }
 }
